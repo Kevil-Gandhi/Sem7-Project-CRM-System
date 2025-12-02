@@ -4,6 +4,35 @@
 
 A comprehensive Customer Relationship Management (CRM) system built for KalpShree Investments to manage clients, employees, meetings, and business operations.
 
+## 🚀 Quick Start
+
+**Get started in 3 steps:**
+
+1. **Clone & Setup Database**
+   ```bash
+   git clone https://github.com/Kevil-Gandhi/Sem7-Project-CRM-System.git
+   cd Sem7-Project-CRM-System/database
+   ./init-database.sh  # Linux/Mac
+   # OR
+   .\init-database.ps1  # Windows
+   ```
+
+2. **Start Backend**
+   ```bash
+   cd ../backend
+   dotnet restore && dotnet run
+   ```
+
+3. **Start Frontend**
+   ```bash
+   cd ../frontend
+   npm install && npm start
+   ```
+
+**Login**: admin@crm.com / Admin@123
+
+📖 **Detailed Setup**: See [SETUP.md](SETUP.md) | **Issues?** See [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+
 ## 📦 Version Information
 
 This repository maintains multiple versions:
