@@ -279,24 +279,45 @@ public class EmployeesController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutEmployee(int id, Employee employee)
     {
-        if (id != employee.Id)
-            return BadRequest();
-
-        employee.UpdatedAt = DateTime.UtcNow;
-        _context.Entry(employee).State = EntityState.Modified;
-
         try
         {
+            if (id != employee.Id)
+                return BadRequest(new { error = "ID mismatch" });
+
+            // Check if employee exists
+            var existingEmployee = await _context.Employees.FindAsync(id);
+            if (existingEmployee == null)
+                return NotFound(new { error = "Employee not found" });
+
+            // Update fields
+            existingEmployee.FirstName = employee.FirstName;
+            existingEmployee.LastName = employee.LastName;
+            existingEmployee.Email = employee.Email;
+            existingEmployee.Phone = employee.Phone;
+            existingEmployee.Address = employee.Address;
+            existingEmployee.DateOfBirth = employee.DateOfBirth;
+            existingEmployee.HireDate = employee.HireDate;
+            existingEmployee.Position = employee.Position;
+            existingEmployee.DepartmentId = employee.DepartmentId;
+            existingEmployee.ManagerId = employee.ManagerId;
+            existingEmployee.Salary = employee.Salary;
+            existingEmployee.Status = employee.Status;
+            existingEmployee.UpdatedAt = DateTime.UtcNow;
+
             await _context.SaveChangesAsync();
+            return Ok(new { success = true, message = "Employee updated successfully" });
         }
         catch (DbUpdateConcurrencyException)
         {
             if (!EmployeeExists(id))
-                return NotFound();
+                return NotFound(new { error = "Employee not found" });
             throw;
         }
-
-        return NoContent();
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating employee: {ex.Message}");
+            return StatusCode(500, new { error = ex.Message });
+        }
     }
 
     [HttpDelete("{id}")]

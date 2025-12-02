@@ -19,7 +19,7 @@ interface Employee {
   salary: number;
   status: string;
   hireDate: string;
-  dateOfBirth: string;
+  dateOfBirth?: string;
   address: string;
 }
 
@@ -45,7 +45,7 @@ interface CreateEmployeeDto {
   salary: number;
   status: string;
   hireDate: string;
-  dateOfBirth: string;
+  dateOfBirth?: string;
   address: string;
 }
 
@@ -93,7 +93,7 @@ const Employees: React.FC = () => {
   const fetchDepartmentPositions = async (departmentId: number) => {
     try {
       console.log('Fetching positions for department:', departmentId);
-      const response = await axios.get(`http://localhost:5001/api/employees/department/${departmentId}/positions`);
+      const response = await axios.get(`http://localhost:5000/api/employees/department/${departmentId}/positions`);
       console.log('Positions response:', response.data);
       setDepartmentPositions(response.data);
     } catch (error) {
@@ -242,8 +242,8 @@ const Employees: React.FC = () => {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: number; data: CreateEmployeeDto }) => {
-      const response = await axios.put(`http://localhost:5001/api/employees/${id}`, { ...data, id });
-      return response.data;
+      const response = await axios.put(`http://localhost:5000/api/employees/${id}`, { ...data, id });
+      return response.status === 204 ? { success: true } : response.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['employees'] });

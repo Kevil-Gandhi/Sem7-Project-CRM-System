@@ -113,25 +113,43 @@ namespace CRM.Controllers
         [HttpPost("meeting")]
         public async Task<ActionResult<object>> CreateMeetingFromCalendar([FromBody] CreateMeetingRequest request)
         {
-            var meeting = new Models.Meeting
+            try
             {
-                Title = request.Title,
-                Description = request.Description,
-                MeetingDate = request.Start,
-                Duration = (int)(request.End - request.Start).TotalMinutes,
-                Location = request.Location,
-                ClientId = request.ClientId,
-                MeetingTypeId = request.MeetingTypeId,
-                Status = "Scheduled",
-                CreatedByUserId = 1, // Default admin user
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
+                // Validate required fields
+                if (string.IsNullOrEmpty(request.Title))
+                    return BadRequest(new { error = "Title is required" });
+                
+                if (request.ClientId <= 0)
+                    return BadRequest(new { error = "Valid Client ID is required" });
+                
+                if (request.MeetingTypeId <= 0)
+                    return BadRequest(new { error = "Valid Meeting Type ID is required" });
 
-            _context.Meetings.Add(meeting);
-            await _context.SaveChangesAsync();
+                var meeting = new Models.Meeting
+                {
+                    Title = request.Title,
+                    Description = request.Description,
+                    MeetingDate = request.Start,
+                    Duration = (int)(request.End - request.Start).TotalMinutes,
+                    Location = request.Location,
+                    ClientId = request.ClientId,
+                    MeetingTypeId = request.MeetingTypeId,
+                    Status = "Scheduled",
+                    CreatedByUserId = 1, // Default admin user
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
 
-            return Ok(new { success = true, meetingId = meeting.MeetingId });
+                _context.Meetings.Add(meeting);
+                await _context.SaveChangesAsync();
+
+                return Ok(new { success = true, meetingId = meeting.MeetingId });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error creating meeting: {ex.Message}");
+                return StatusCode(500, new { error = ex.Message });
+            }
         }
 
         [HttpPut("meeting/{id}")]

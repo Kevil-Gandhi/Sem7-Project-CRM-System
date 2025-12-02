@@ -473,6 +473,441 @@ The proposed CRM system is a comprehensive web-based application designed to str
 - Manager must be from same or parent department
 - Salary information restricted to HR and Admin roles
 
+#### 5.1.4 Meeting Management Module
+
+**Description:** Meeting scheduling, calendar management, and notification system.
+
+**Inputs:**
+- Meeting Details: Title, Description, Date, Time, Duration
+- Participants: Client, Employee assignments
+- Meeting Type: Consultation, Review, Planning, Follow-up
+- Location: Office, Client site, Virtual
+- Agenda and notes
+
+**Events:**
+- Schedule new meeting
+- Update meeting details
+- Cancel meeting
+- Send meeting reminders
+- Mark meeting as completed
+
+**Outputs:**
+- Calendar view (daily, weekly, monthly)
+- Meeting list and details
+- Participant notifications
+- Meeting reports
+- Agenda and minutes
+
+**Validations:**
+- Date and time format validation
+- Participant availability check
+- Meeting duration limits
+- Future date validation
+
+**Constraints:**
+- Maximum 50 participants per meeting
+- Meetings can be scheduled up to 1 year in advance
+- Recurring meetings limited to daily, weekly, monthly patterns
+
+#### 5.1.5 Action Plan Module
+
+**Description:** Task and action item tracking with priority management and deadline monitoring.
+
+**Inputs:**
+- Action Details: Title, Description, Priority, Due Date
+- Assignment: Assigned employee, Client association
+- Status: Pending, In Progress, Completed, Cancelled
+- Category: Investment, Planning, Documentation, Follow-up
+
+**Events:**
+- Create action plan
+- Update status and progress
+- Assign/reassign tasks
+- Set reminders and deadlines
+- Mark as completed
+
+**Outputs:**
+- Action plan dashboard
+- Task lists by priority/status
+- Overdue task alerts
+- Progress reports
+- Completion statistics
+
+**Validations:**
+- Due date must be future date
+- Priority level validation
+- Assigned employee validation
+- Status transition rules
+
+**Constraints:**
+- Maximum 1000 active action plans
+- Due date cannot exceed 2 years
+- Only assigned employee or manager can update status
+
+#### 5.1.6 Department Management Module
+
+**Description:** Organizational structure management with department hierarchy and employee assignment.
+
+**Inputs:**
+- Department Information: Name, Description, Status
+- Manager Assignment: Department head selection
+- Employee Count: Automatic calculation
+
+**Events:**
+- Create new department
+- Update department information
+- Assign department manager
+- Activate/deactivate department
+
+**Outputs:**
+- Department list with employee counts
+- Organizational structure
+- Department details
+- Manager assignments
+
+**Validations:**
+- Department name uniqueness
+- Manager must be employee
+- Status validation
+
+**Constraints:**
+- Maximum 20 departments
+- Department cannot be deleted if has employees
+- Manager must have appropriate role permissions
+
+#### 5.1.7 User Role Management Module
+
+**Description:** Role-based access control with permission management and user assignment.
+
+**Inputs:**
+- Role Information: Name, Description, Status
+- Permission Assignment: Module and action permissions
+- User Assignment: Employee to role mapping
+
+**Events:**
+- Create new role
+- Update role permissions
+- Assign users to roles
+- Remove role assignments
+
+**Outputs:**
+- Role list with permissions
+- User role assignments
+- Permission matrix
+- Access control reports
+
+**Validations:**
+- Role name uniqueness
+- Permission existence validation
+- User assignment validation
+
+**Constraints:**
+- Maximum 10 custom roles
+- Admin role cannot be deleted
+- Users must have at least one role assigned
+
+#### 5.1.8 Notes Management Module
+
+**Description:** Client-specific notes and communication tracking system.
+
+**Inputs:**
+- Note Content: Title, Description, Category
+- Client Association: Link to specific client
+- Privacy Settings: Public/Private notes
+- Date and Time: Automatic timestamp
+
+**Events:**
+- Create client note
+- Update note content
+- Delete note
+- Search notes by client/content
+
+**Outputs:**
+- Client notes list
+- Note details view
+- Search results
+- Notes history timeline
+
+**Validations:**
+- Note content required
+- Client association validation
+- User permission checks
+
+**Constraints:**
+- Maximum 1000 notes per client
+- Note content limited to 5000 characters
+- Only note creator and admins can edit
+
+#### 5.1.9 Reminders System Module
+
+**Description:** Automated reminder and notification system for meetings and tasks with professional email templates.
+
+**Inputs:**
+- Reminder Details: Title, Message, Reminder Time
+- Target Entity: Meeting, Action Plan, or Custom
+- Recipients: User selection or automatic
+- Frequency: One-time or recurring
+- Email Type: Meeting, Birthday, Action Plan, Follow-up, Welcome, Employee Welcome, Weekly Schedule
+
+**Events:**
+- Create reminder
+- Send notification
+- Mark as completed
+- Snooze reminder
+- Bulk reminder creation
+- Birthday reminder automation
+
+**Outputs:**
+- Reminder notifications
+- Professional HTML Email Templates:
+  - 🎉 **Birthday Wishes** - Pink/Orange gradient with celebration emojis
+  - 📅 **Meeting Reminder** - Blue gradient with meeting details
+  - ⚠️ **Action Plan Due** - Red gradient with urgency indicators
+  - 🌟 **Welcome Client** - Green gradient with onboarding steps
+  - 💬 **Follow-up Reminder** - Purple gradient with previous meeting context
+  - 🎉 **Employee Welcome** - Gray/Blue gradient with login credentials
+  - 📅 **Weekly Schedule** - Green gradient with weekly meeting list
+- Dashboard notifications
+- Reminder history
+- Email delivery status tracking
+
+**Email Template Features:**
+- Centered, emoji-rich design for visual appeal
+- Gradient colored sections for easy identification
+- Professional KalpShree Investments branded header box
+- Consistent footer across all email types
+- Responsive design for all devices
+- Personalized greetings with colored names
+- Emoji decorative dividers for enhanced readability
+
+**Validations:**
+- Future date validation
+- Recipient validation
+- Message content required
+- Email format validation
+- SMTP configuration check
+
+**Constraints:**
+- Maximum 50 active reminders per user
+- Reminder time must be future
+- Email notifications require SMTP configuration (Production mode)
+- Email delivery depends on SMTP server availability
+
+#### 5.1.10 File Management Module
+
+**Description:** Document upload, storage, and management system for client files.
+
+**Inputs:**
+- File Upload: Document selection and upload
+- File Metadata: Name, Description, Category
+- Access Control: Permission settings
+- Client Association: Link to specific client
+
+**Events:**
+- Upload file
+- Download file
+- Delete file
+- Update file metadata
+
+**Outputs:**
+- File list with metadata
+- Download links
+- Storage usage reports
+- File access logs
+
+**Validations:**
+- File size limits (10MB max)
+- File type restrictions
+- Virus scanning
+
+**Constraints:**
+- Maximum 100 files per client
+- Total storage limit: 10GB per system
+- Supported formats: PDF, DOC, XLS, images
+
+#### 5.1.11 Reporting and Analytics Module
+
+**Description:** Comprehensive reporting system with charts and data export capabilities.
+
+**Inputs:**
+- Report Parameters: Date range, filters, grouping
+- Report Type: Client, Meeting, Employee, Performance
+- Export Format: PDF, Excel, CSV
+- Visualization: Charts, graphs, tables
+
+**Events:**
+- Generate report
+- Export data
+- Schedule report
+- View analytics dashboard
+
+**Outputs:**
+- Interactive reports
+- Data visualizations
+- Exported files
+- Performance metrics
+- Dashboard Analytics:
+    - Client Stats (Total, By Type, New this month)
+    - Meeting Stats (Total, By Status, Upcoming, This week)
+    - Action Plan Stats (Total, By Status, By Priority, Overdue)
+    - Employee Stats (Total, By Department, By Status)
+    - Recent Activities Log
+
+**Validations:**
+- Date range validation
+- Parameter validation
+- Access permission checks
+
+**Constraints:**
+- Report generation limited to 1000 records
+- Export file size limited to 50MB
+- Scheduled reports limited to 10 per user
+
+#### 5.1.12 Location Management Module
+
+**Description:** Management of geographical data including countries, states, and cities for address standardization.
+
+**Inputs:**
+- Location Data: Country Name, State Name, City Name
+- Codes: ISO codes, Postal codes
+- Hierarchy: Parent-child relationships
+
+**Events:**
+- View location hierarchy
+- Search locations
+- Filter by region
+- View location statistics
+
+**Outputs:**
+- Location hierarchy tree
+- Search results
+- Location statistics
+- Address validation data
+
+**Validations:**
+- Duplicate check
+- Hierarchy integrity
+- Code format validation
+
+**Constraints:**
+- Pre-populated with major countries
+- Hierarchical dependency enforcement
+
+#### 5.1.13 Schedule Management Module
+
+**Description:** General scheduling system for user tasks and availability management.
+
+**Inputs:**
+- Schedule Details: Title, Description, Start/End Date
+- Assignment: Assigned User, Created By
+- Type: Work, Leave, Travel, Other
+- Status: Scheduled, Completed, Cancelled
+
+**Events:**
+- Create schedule
+- Update schedule
+- Delete schedule
+- Assign schedule
+- Automatic reminder generation
+
+**Outputs:**
+- Schedule list
+- Calendar view integration
+- Reminder notifications
+- Schedule details
+
+**Validations:**
+- Date range validation
+- User existence check
+- Overlap detection (optional)
+
+**Constraints:**
+- End date must be after start date
+- Assignment restricted to active users
+
+#### 5.1.14 Client Type Management Module
+
+**Description:** Dynamic management of client classifications.
+
+**Inputs:**
+- Type Details: Name, Description
+- Status: Active/Inactive
+
+**Events:**
+- Create client type
+- Update client type
+- Delete client type (soft delete)
+- List client types
+
+**Outputs:**
+- Client type list
+- Type details
+- Usage statistics
+
+**Validations:**
+- Name uniqueness
+- Usage check before deletion
+
+**Constraints:**
+- Default types cannot be deleted
+- Maximum 50 client types
+
+#### 5.1.15 Meeting Type Management Module
+
+**Description:** Dynamic management of meeting categories.
+
+**Inputs:**
+- Type Details: Name, Description
+- Status: Active/Inactive
+
+**Events:**
+- Create meeting type
+- Update meeting type
+- Delete meeting type (soft delete)
+- List meeting types
+
+**Outputs:**
+- Meeting type list
+- Type details
+- Usage statistics
+
+**Validations:**
+- Name uniqueness
+- Usage check before deletion
+
+**Constraints:**
+- Default types cannot be deleted
+- Maximum 50 meeting types
+
+#### 5.1.16 Data Migration Module
+
+**Description:** Utilities for system setup, data import, and correction.
+
+**Inputs:**
+- Source Data: Employee records, Department lists
+- Migration Rules: Mapping definitions
+
+**Events:**
+- Create employee accounts from records
+- Fix employee department assignments
+- Import legacy data
+- View migration status
+
+**Outputs:**
+- Migration logs
+- Success/Failure reports
+- Created account credentials
+- Data consistency reports
+
+**Validations:**
+- Data integrity checks
+- Duplicate detection
+- Reference validation
+
+**Constraints:**
+- Admin access only
+- Irreversible operations require confirmation
+
 ### 5.2 UML Diagrams
 
 #### 5.2.1 Use Case Diagram

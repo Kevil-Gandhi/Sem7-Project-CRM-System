@@ -57,4 +57,19 @@ public class LookupController : ControllerBase
             .ToListAsync();
         return Ok(users);
     }
+
+    [HttpGet("clients")]
+    public async Task<ActionResult<IEnumerable<object>>> GetClients()
+    {
+        var clients = await _context.Clients
+            .Where(c => !c.IsDeleted)
+            .Select(c => new {
+                clientId = c.ClientId,
+                firstName = c.FirstName,
+                lastName = c.LastName,
+                email = c.Email
+            })
+            .ToListAsync();
+        return Ok(clients);
+    }
 }

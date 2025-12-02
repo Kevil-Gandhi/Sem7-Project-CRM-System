@@ -1,6 +1,34 @@
 # KalpShree Investments CRM System
 
+> **Current Version**: v2.0.0 | [Changelog](CHANGELOG.md) | [Releases](https://github.com/Kevil-Gandhi/kalpshree-crm/releases)
+
 A comprehensive Customer Relationship Management (CRM) system built for KalpShree Investments to manage clients, employees, meetings, and business operations.
+
+## 📦 Version Information
+
+This repository maintains multiple versions:
+- **v2.0.0** (Latest) - Enhanced features, improved email system, comprehensive documentation
+- **v1.0.0** - Initial stable release
+
+### Installing Specific Versions
+
+**Latest Version (v2.0.0)**:
+```bash
+git clone https://github.com/Kevil-Gandhi/kalpshree-crm.git
+cd kalpshree-crm
+```
+
+**Initial Version (v1.0.0)**:
+```bash
+git clone --branch v1.0.0 https://github.com/Kevil-Gandhi/kalpshree-crm.git
+cd kalpshree-crm
+```
+
+**Specific Version**:
+```bash
+git clone --branch v2.0.0 https://github.com/Kevil-Gandhi/kalpshree-crm.git
+cd kalpshree-crm
+```
 
 ## 🚀 Features
 
@@ -45,13 +73,7 @@ A comprehensive Customer Relationship Management (CRM) system built for KalpShre
 
 ## 🚀 Quick Start
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/yourusername/kalpshree-crm.git
-cd kalpshree-crm
-```
-
-### 2. Backend Setup
+### 1. Backend Setup
 ```bash
 cd backend
 dotnet restore
@@ -60,7 +82,7 @@ dotnet run
 ```
 Backend will run on `http://localhost:5000`
 
-### 3. Frontend Setup
+### 2. Frontend Setup
 ```bash
 cd frontend
 npm install
@@ -68,7 +90,7 @@ npm start
 ```
 Frontend will run on `http://localhost:3000`
 
-### 4. Database Configuration
+### 3. Database Configuration
 Update `appsettings.json` with your SQL Server connection string:
 ```json
 {

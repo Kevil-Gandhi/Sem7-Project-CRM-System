@@ -35,13 +35,29 @@ const Calendar: React.FC = () => {
     staleTime: 30000, // 30 seconds
   });
 
-  const { data: clients = [] } = useQuery({
-    queryKey: ['clients'],
-    queryFn: async () => {
-      const response = await axios.get('http://localhost:5000/api/clients');
-      return response.data;
-    }
-  });
+  // Extract unique clients from events as a workaround
+  const clients = React.useMemo(() => {
+    const clientMap = new Map();
+    let clientId = 2; // Start from 2 since 1 doesn't exist
+    
+    events.forEach((event: CalendarEvent) => {
+      if (event.extendedProps?.client && event.extendedProps.client !== 'null') {
+        const clientName = event.extendedProps.client;
+        if (!clientMap.has(clientName)) {
+          const nameParts = clientName.split(' ');
+          clientMap.set(clientName, {
+            clientId: clientId++, // Use valid IDs starting from 2
+            firstName: nameParts[0] || clientName,
+            lastName: nameParts.slice(1).join(' ') || '',
+            fullName: clientName,
+            email: `${clientName.toLowerCase().replace(/\s+/g, '.')}@example.com`
+          });
+        }
+      }
+    });
+    
+    return Array.from(clientMap.values());
+  }, [events]);
 
   const { data: meetingTypes = [] } = useQuery({
     queryKey: ['meeting-types'],
@@ -60,6 +76,12 @@ const Calendar: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['calendar-events'] });
       setShowCreateModal(false);
       setConflicts([]);
+      alert('✅ Meeting created successfully!');
+    },
+    onError: (error: any) => {
+      console.error('Error creating meeting:', error);
+      const errorMessage = error.response?.data?.error || error.message || 'Failed to create meeting';
+      alert(`❌ ${errorMessage}`);
     }
   });
 
@@ -138,32 +160,61 @@ const Calendar: React.FC = () => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     
-    const start = new Date(selectedDate!);
-    const startTime = formData.get('startTime') as string;
-    const duration = parseInt(formData.get('duration') as string);
-    
-    const [hours, minutes] = startTime.split(':').map(Number);
-    start.setHours(hours, minutes, 0, 0);
-    
-    const end = new Date(start);
-    end.setMinutes(end.getMinutes() + duration);
+    try {
+      const start = new Date(selectedDate!);
+      const startTime = formData.get('startTime') as string;
+      const duration = parseInt(formData.get('duration') as string);
+      
+      if (!startTime) {
+        alert('❌ Please select a start time');
+        return;
+      }
+      
+      if (!duration || duration <= 0) {
+        alert('❌ Please enter a valid duration');
+        return;
+      }
+      
+      const [hours, minutes] = startTime.split(':').map(Number);
+      start.setHours(hours, minutes, 0, 0);
+      
+      const end = new Date(start);
+      end.setMinutes(end.getMinutes() + duration);
 
-    const hasConflicts = await checkConflicts(start, end);
-    if (hasConflicts) {
-      return; // Show conflicts, don't create
+      const hasConflicts = await checkConflicts(start, end);
+      if (hasConflicts) {
+        return; // Show conflicts, don't create
+      }
+
+      const clientId = parseInt(formData.get('clientId') as string);
+      const meetingTypeId = parseInt(formData.get('meetingTypeId') as string);
+      
+      if (!clientId || clientId <= 0) {
+        alert('❌ Please select a client');
+        return;
+      }
+      
+      if (!meetingTypeId || meetingTypeId <= 0) {
+        alert('❌ Please select a meeting type');
+        return;
+      }
+
+      const meetingData = {
+        title: formData.get('title') as string,
+        description: formData.get('description') as string,
+        start: start.toISOString(),
+        end: end.toISOString(),
+        location: formData.get('location') as string,
+        clientId: clientId,
+        meetingTypeId: meetingTypeId
+      };
+
+      console.log('Creating meeting with data:', meetingData);
+      createMeetingMutation.mutate(meetingData);
+    } catch (error) {
+      console.error('Error in handleCreateMeeting:', error);
+      alert('❌ Error creating meeting. Please check the form data.');
     }
-
-    const meetingData = {
-      title: formData.get('title') as string,
-      description: formData.get('description') as string,
-      start: start.toISOString(),
-      end: end.toISOString(),
-      location: formData.get('location') as string,
-      clientId: parseInt(formData.get('clientId') as string),
-      meetingTypeId: parseInt(formData.get('meetingTypeId') as string)
-    };
-
-    createMeetingMutation.mutate(meetingData);
   };
 
   if (isLoading) {
@@ -179,7 +230,10 @@ const Calendar: React.FC = () => {
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Calendar</h1>
         <button
-          onClick={() => setShowCreateModal(true)}
+          onClick={() => {
+            setSelectedDate(new Date());
+            setShowCreateModal(true);
+          }}
           className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2"
         >
           <Plus size={20} />

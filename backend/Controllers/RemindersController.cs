@@ -223,46 +223,53 @@ public class RemindersController : ControllerBase
                 {
                     var subject = $"📅 Weekly Schedule - {startOfWeek:MMM dd} to {endOfWeek:MMM dd}";
                     var meetingsHtml = string.Join("", userMeetings.Select(m => $@"
-                        <div style='background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);'>
-                            <div style='display: flex; align-items: center; margin-bottom: 8px;'>
-                                <div style='width: 8px; height: 8px; background: #667eea; border-radius: 50%; margin-right: 12px;'></div>
-                                <h3 style='color: #2d3748; margin: 0; font-size: 18px; font-weight: 600;'>{m.Title}</h3>
-                            </div>
-                            <div style='color: #4a5568; font-size: 14px; line-height: 1.6;'>
-                                <div style='margin: 4px 0;'>
-                                    <span style='color: #667eea; font-weight: 500;'>📅 Date:</span> {m.MeetingDate:dddd, MMMM dd, yyyy}
+                        <div style='background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 20px; margin: 15px 0; border-radius: 0 8px 8px 0;'>
+                            <h3 style='color: #059669; margin: 0 0 15px 0; font-size: 18px; font-weight: 600;'>{m.Title}</h3>
+                            <div style='color: #374151; font-size: 14px; line-height: 1.8;'>
+                                <div style='margin: 6px 0;'>
+                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>📅 Date:</span>
+                                    <span>{m.MeetingDate:dddd, MMMM dd, yyyy}</span>
                                 </div>
-                                <div style='margin: 4px 0;'>
-                                    <span style='color: #667eea; font-weight: 500;'>🕐 Time:</span> {m.MeetingDate:h:mm tt}
+                                <div style='margin: 6px 0;'>
+                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>🕐 Time:</span>
+                                    <span>{m.MeetingDate:h:mm tt}</span>
                                 </div>
-                                <div style='margin: 4px 0;'>
-                                    <span style='color: #667eea; font-weight: 500;'>👤 Client:</span> {m.Client.FirstName} {m.Client.LastName}
+                                <div style='margin: 6px 0;'>
+                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>👤 Client:</span>
+                                    <span>{m.Client.FirstName} {m.Client.LastName}</span>
                                 </div>
-                                <div style='margin: 4px 0;'>
-                                    <span style='color: #667eea; font-weight: 500;'>📍 Location:</span> {m.Location ?? "To be confirmed"}
+                                <div style='margin: 6px 0;'>
+                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>📍 Location:</span>
+                                    <span>{m.Location ?? "TBD"}</span>
                                 </div>
                             </div>
                         </div>
                     "));
 
                     var body = $@"
-                        <!DOCTYPE html>
                         <html>
                         <head>
-                            <meta charset='utf-8'>
+                            <meta charset='UTF-8'>
                             <meta name='viewport' content='width=device-width, initial-scale=1.0'>
                         </head>
-                        <body style='margin: 0; padding: 20px; background-color: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, ""Segoe UI"", Roboto, sans-serif;'>
-                            <div style='max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);'>
-                                
-                                <div style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center;'>
-                                    <h1 style='color: white; margin: 0; font-size: 28px; font-weight: 600;'>Weekly Schedule</h1>
+                        <body style='margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;'>
+                            <div style='max-width: 600px; margin: 0 auto; background-color: #ffffff;'>
+                                <!-- Header with Logo -->
+                                <div style='background: linear-gradient(135deg, #10b981 0%, #34d399 100%); padding: 40px 30px; text-align: center;'>
+                                    <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
+                                        KalpShree Investments
+                                    </div>
+                                    <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>📅 Weekly Schedule</h1>
                                     <p style='color: rgba(255,255,255,0.9); margin: 8px 0 0 0; font-size: 16px;'>{startOfWeek:MMMM dd} - {endOfWeek:MMMM dd, yyyy}</p>
                                 </div>
                                 
-                                <div style='padding: 30px;'>
-                                    <p style='color: #2d3748; font-size: 16px; margin: 0 0 25px 0; line-height: 1.5;'>
-                                        Hello <strong>{user.FirstName}</strong>,<br>
+                                <!-- Content -->
+                                <div style='padding: 40px 30px;'>
+                                    <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
+                                        Dear <strong>{user.FirstName}</strong>,
+                                    </p>
+                                    
+                                    <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
                                         Here are your scheduled meetings for this week:
                                     </p>
                                     
@@ -270,18 +277,25 @@ public class RemindersController : ControllerBase
                                         {meetingsHtml}
                                     </div>
                                     
-                                    <div style='background: #f7fafc; border-left: 4px solid #667eea; padding: 20px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
-                                        <h3 style='color: #2d3748; margin: 0 0 8px 0; font-size: 16px;'>Week Overview</h3>
-                                        <p style='color: #4a5568; margin: 0; font-size: 14px;'>
-                                            <strong>{userMeetings.Count}</strong> meeting{(userMeetings.Count != 1 ? "s" : "")} scheduled
+                                    <div style='background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
+                                        <h3 style='color: #059669; margin: 0 0 20px 0; font-size: 18px;'>📊 Week Summary:</h3>
+                                        <p style='color: #374151; margin: 0; font-size: 16px;'>
+                                            Total Meetings: <strong>{userMeetings.Count}</strong>
                                         </p>
                                     </div>
                                     
-                                    <div style='text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0;'>
-                                        <p style='color: #718096; font-size: 12px; margin: 0;'>
-                                            Kalp Shree Investment • CRM System
-                                        </p>
-                                    </div>
+                                    <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
+                                        Have a productive week ahead!
+                                    </p>
+                                </div>
+                                
+                                <!-- Footer -->
+                                <div style='background-color: #1f2937; padding: 25px 30px; text-align: center;'>
+                                    <p style='color: #ffffff; margin: 0 0 10px 0; font-size: 18px; font-weight: 600;'>KalpShree Investments</p>
+                                    <p style='color: #9ca3af; margin: 0; font-size: 14px; line-height: 1.5;'>
+                                        Your Trusted Investment Partner<br>
+                                        Email: info@kalpshreeinvest.com | Website: www.kalpshreeinvest.com
+                                    </p>
                                 </div>
                             </div>
                         </body>
@@ -404,50 +418,65 @@ public class RemindersController : ControllerBase
             };
 
             var body = $@"
-                <!DOCTYPE html>
                 <html>
                 <head>
-                    <meta charset='utf-8'>
+                    <meta charset='UTF-8'>
                     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
                 </head>
-                <body style='margin: 0; padding: 20px; background-color: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, ""Segoe UI"", Roboto, sans-serif;'>
-                    <div style='max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);'>
-                        
-                        <div style='background: {typeColor}; padding: 30px; text-align: center;'>
+                <body style='margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;'>
+                    <div style='max-width: 600px; margin: 0 auto; background-color: #ffffff;'>
+                        <!-- Header with Logo -->
+                        <div style='background: {typeColor}; padding: 30px 20px; text-align: center;'>
+                            <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
+                                KalpShree Investments
+                            </div>
                             <div style='font-size: 48px; margin-bottom: 10px;'>{typeIcon}</div>
-                            <h1 style='color: white; margin: 0; font-size: 24px; font-weight: 600;'>{reminder.Title}</h1>
-                            <p style='color: rgba(255,255,255,0.9); margin: 8px 0 0 0; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;'>{reminder.Type} Reminder</p>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;'>{reminder.Type} Reminder</h1>
                         </div>
                         
-                        <div style='padding: 30px;'>
-                            {(string.IsNullOrEmpty(reminder.Description) ? "" : $@"
-                            <div style='background: #f7fafc; padding: 20px; border-radius: 8px; margin-bottom: 25px;'>
-                                <p style='color: #2d3748; margin: 0; font-size: 16px; line-height: 1.6;'>{reminder.Description}</p>
-                            </div>
-                            ")}
+                        <!-- Content -->
+                        <div style='padding: 40px 30px;'>
+                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
+                                Dear <strong>{user.FirstName} {user.LastName}</strong>,
+                            </p>
                             
-                            <div style='border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin: 20px 0;'>
-                                <h3 style='color: #2d3748; margin: 0 0 15px 0; font-size: 16px;'>Reminder Details</h3>
-                                <div style='color: #4a5568; font-size: 14px; line-height: 1.8;'>
-                                    <div><strong>Due Date:</strong> {reminder.ReminderDate:dddd, MMMM dd, yyyy}</div>
-                                    <div><strong>Due Time:</strong> {reminder.ReminderDate:h:mm tt}</div>
-                                    <div><strong>Type:</strong> {reminder.Type}</div>
-                                    <div><strong>Assigned to:</strong> {user.FirstName} {user.LastName}</div>
+                            <div style='background-color: #fef2f2; border-left: 4px solid {typeColor}; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
+                                <h2 style='color: #1f2937; margin: 0 0 15px 0; font-size: 20px; font-weight: 600;'>{reminder.Title}</h2>
+                                {(string.IsNullOrEmpty(reminder.Description) ? "" : $@"
+                                <p style='color: #374151; margin: 0; font-size: 16px; line-height: 1.6;'>{reminder.Description}</p>
+                                ")}
+                            </div>
+                            
+                            <div style='background-color: #f8fafc; padding: 25px; border-radius: 12px; margin: 25px 0;'>
+                                <h3 style='color: #1f2937; margin: 0 0 20px 0; font-size: 18px;'>📋 Reminder Details</h3>
+                                <div style='color: #374151; font-size: 14px; line-height: 1.8;'>
+                                    <div style='margin: 8px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>📅 Due Date:</span>
+                                        <span>{reminder.ReminderDate:dddd, MMMM dd, yyyy}</span>
+                                    </div>
+                                    <div style='margin: 8px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>🕐 Due Time:</span>
+                                        <span>{reminder.ReminderDate:h:mm tt}</span>
+                                    </div>
+                                    <div style='margin: 8px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>🏷️ Type:</span>
+                                        <span>{reminder.Type}</span>
+                                    </div>
                                 </div>
                             </div>
                             
-                            <div style='text-align: center; margin: 30px 0;'>
-                                <div style='display: inline-block; background: {typeColor}; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 500;'>
-                                    Take Action Now
-                                </div>
-                            </div>
-                            
-                            <div style='text-align: center; padding-top: 20px; border-top: 1px solid #e2e8f0;'>
-                                <p style='color: #718096; font-size: 12px; margin: 0;'>
-                                    Kalp Shree Investment • CRM System<br>
-                                    This is an automated reminder from your CRM system.
-                                </p>
-                            </div>
+                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
+                                Please take action on this reminder at your earliest convenience.
+                            </p>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div style='background-color: #1f2937; padding: 25px 30px; text-align: center;'>
+                            <p style='color: #ffffff; margin: 0 0 10px 0; font-size: 18px; font-weight: 600;'>KalpShree Investments</p>
+                            <p style='color: #9ca3af; margin: 0; font-size: 14px; line-height: 1.5;'>
+                                Your Trusted Investment Partner<br>
+                                Email: info@kalpshreeinvest.com | Website: www.kalpshreeinvest.com
+                            </p>
                         </div>
                     </div>
                 </body>

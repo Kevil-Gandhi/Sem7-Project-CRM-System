@@ -25,7 +25,7 @@ namespace CRM.Models
         [StringLength(500)]
         public string Address { get; set; } = string.Empty;
         
-        public DateTime DateOfBirth { get; set; }
+        public DateTime? DateOfBirth { get; set; }
         
         public DateTime HireDate { get; set; }
         

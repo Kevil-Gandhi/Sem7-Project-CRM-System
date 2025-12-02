@@ -27,7 +27,7 @@ namespace CRM.Services
 
         public async Task SendMeetingReminderAsync(string toEmail, string clientName, string meetingTitle, DateTime meetingDate, string location)
         {
-            var subject = $"Meeting Reminder: {meetingTitle} - KalpShree Investments";
+            var subject = $"📅 Meeting Reminder: {meetingTitle} - KalpShree Investments";
             var body = $@"
                 <html>
                 <head>
@@ -41,40 +41,47 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;'>Meeting Reminder</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>📅 Meeting Reminder</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{clientName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>📆🤝💼</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Hello, <span style='color: #3b82f6;'>{clientName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                This is a friendly reminder about your upcoming meeting with us.
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                This is an important reminder that your action plan is approaching its due date:
-                            </p>
-                            
-                            <div style='background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
-                                <div style='margin-bottom: 15px;'>
-                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>Action Plan:</span>
-                                    <span style='color: #374151;'>{meetingTitle}</span>
-                                </div>
-                                <div>
-                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>Due Date:</span>
-                                    <span style='color: #dc2626; font-weight: 600;'>{meetingDate:dddd, MMMM dd, yyyy}</span>
+                            <div style='background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #1e40af; margin: 0 0 20px 0; font-size: 20px; font-weight: 600;'>{meetingTitle}</h3>
+                                <div style='color: #374151; font-size: 16px; line-height: 1.8; text-align: left; max-width: 400px; margin: 0 auto;'>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>📅 Date:</span>
+                                        <span>{meetingDate:dddd, MMMM dd, yyyy}</span>
+                                    </div>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>🕐 Time:</span>
+                                        <span>{meetingDate:h:mm tt}</span>
+                                    </div>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 100px;'>📍 Location:</span>
+                                        <span>{location}</span>
+                                    </div>
                                 </div>
                             </div>
                             
-                            <div style='background-color: #fef3c7; border: 1px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 25px 0;'>
-                                <p style='color: #92400e; margin: 0; font-weight: 600;'>⚠️ Please ensure completion by the due date to stay on track with your investment goals.</p>
-                            </div>
+                            <div style='font-size: 36px; margin: 30px 0;'>⏰✨📋✨⏰</div>
                             
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                If you need any assistance or have questions about your action plan, please don't hesitate to contact our team.
+                                We look forward to meeting with you and discussing your investment goals!
                             </p>
                             
                             <div style='text-align: center; margin: 30px 0;'>
-                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #ef4444; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;'>Contact Support</a>
+                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #3b82f6; color: #ffffff; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block;'>Contact Us</a>
                             </div>
                         </div>
                         
@@ -95,7 +102,7 @@ namespace CRM.Services
 
         public async Task SendActionPlanDueAsync(string toEmail, string clientName, string actionPlanTitle, DateTime dueDate)
         {
-            var subject = $"Action Plan Due: {actionPlanTitle} - KalpShree Investments";
+            var subject = $"⚠️ Action Plan Due: {actionPlanTitle} - KalpShree Investments";
             var body = $@"
                 <html>
                 <head>
@@ -109,40 +116,43 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;'>Action Plan Due</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>⚠️ Action Plan Due</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{clientName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>📋⏰🎯</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Hello, <span style='color: #ef4444;'>{clientName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                Your action plan is approaching its due date. Please review the details below.
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                This is an important reminder that your action plan is approaching its due date:
-                            </p>
-                            
-                            <div style='background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
-                                <div style='margin-bottom: 15px;'>
-                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>Action Plan:</span>
-                                    <span style='color: #374151;'>{actionPlanTitle}</span>
-                                </div>
-                                <div>
-                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>Due Date:</span>
-                                    <span style='color: #dc2626; font-weight: 600;'>{dueDate:dddd, MMMM dd, yyyy}</span>
+                            <div style='background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #991b1b; margin: 0 0 20px 0; font-size: 20px; font-weight: 600;'>{actionPlanTitle}</h3>
+                                <div style='color: #374151; font-size: 16px; line-height: 1.8; text-align: left; max-width: 400px; margin: 0 auto;'>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>📅 Due Date:</span>
+                                        <span style='color: #dc2626; font-weight: 600;'>{dueDate:dddd, MMMM dd, yyyy}</span>
+                                    </div>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 120px;'>⏰ Status:</span>
+                                        <span style='color: #dc2626; font-weight: 600;'>Action Required</span>
+                                    </div>
                                 </div>
                             </div>
                             
-                            <div style='background-color: #fef3c7; border: 1px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 25px 0;'>
-                                <p style='color: #92400e; margin: 0; font-weight: 600;'>⚠️ Please ensure completion by the due date to stay on track with your investment goals.</p>
-                            </div>
+                            <div style='font-size: 36px; margin: 30px 0;'>⚡✨📌✨⚡</div>
                             
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                If you need any assistance or have questions about your action plan, please don't hesitate to contact our team.
+                                Please ensure completion by the due date to stay on track with your investment goals!
                             </p>
                             
                             <div style='text-align: center; margin: 30px 0;'>
-                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #ef4444; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;'>Contact Support</a>
+                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #ef4444; color: #ffffff; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block;'>Contact Support</a>
                             </div>
                         </div>
                         
@@ -163,7 +173,7 @@ namespace CRM.Services
 
         public async Task SendWelcomeEmailAsync(string toEmail, string clientName)
         {
-            var subject = "Welcome to KalpShree Investments - Your Investment Journey Begins";
+            var subject = "🌟 Welcome to KalpShree Investments - Your Investment Journey Begins";
             var body = $@"
                 <html>
                 <head>
@@ -177,45 +187,47 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>Welcome to KalpShree!</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>🌟 Welcome to KalpShree!</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{clientName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>🎉🤝💼</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Welcome, <span style='color: #10b981;'>{clientName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                We're thrilled to have you join our family of successful investors!
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                Welcome to <strong>KalpShree Investments</strong>! We're thrilled to have you join our family of successful investors.
-                            </p>
-                            
-                            <div style='background-color: #f0fdf4; border: 2px solid #10b981; padding: 25px; margin: 25px 0; border-radius: 12px; text-align: center;'>
-                                <h3 style='color: #059669; margin: 0 0 15px 0; font-size: 20px;'>🎉 Your Investment Journey Starts Here!</h3>
-                                <p style='color: #374151; margin: 0; font-size: 16px; line-height: 1.5;'>
-                                    Our expert team is ready to help you achieve your financial goals with personalized investment strategies.
+                            <div style='background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #065f46; margin: 0 0 15px 0; font-size: 20px; font-weight: 600;'>🎯 Your Investment Journey Starts Here!</h3>
+                                <p style='color: #374151; margin: 0; font-size: 16px; line-height: 1.8; font-style: italic;'>
+                                    ""Our expert team is ready to help you achieve your financial goals with personalized investment strategies.""
                                 </p>
                             </div>
                             
-                            <div style='margin: 30px 0;'>
-                                <h3 style='color: #1f2937; font-size: 18px; margin-bottom: 20px;'>What's Next?</h3>
-                                <div style='background-color: #f8fafc; padding: 20px; border-radius: 8px;'>
-                                    <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 1.8;'>
-                                        <li>Our relationship manager will contact you within 24 hours</li>
-                                        <li>We'll schedule a consultation to understand your investment goals</li>
-                                        <li>Receive a customized investment portfolio recommendation</li>
-                                        <li>Start your journey towards financial prosperity</li>
-                                    </ul>
-                                </div>
+                            <div style='background-color: #f0fdf4; padding: 25px; border-radius: 12px; margin: 30px 0; text-align: left; max-width: 450px; margin-left: auto; margin-right: auto;'>
+                                <h3 style='color: #059669; margin: 0 0 15px 0; font-size: 18px; text-align: center;'>What's Next?</h3>
+                                <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 2;'>
+                                    <li>Our relationship manager will contact you within 24 hours</li>
+                                    <li>We'll schedule a consultation to understand your goals</li>
+                                    <li>Receive a customized investment portfolio recommendation</li>
+                                    <li>Start your journey towards financial prosperity</li>
+                                </ul>
                             </div>
                             
+                            <div style='font-size: 36px; margin: 30px 0;'>💎✨🚀✨💎</div>
+                            
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                If you have any immediate questions, our team is here to help. Feel free to reach out anytime.
+                                If you have any immediate questions, our team is here to help!
                             </p>
                             
                             <div style='text-align: center; margin: 30px 0;'>
-                                <a href='mailto:info@kalpshreeinvest.com' style='background-color: #10b981; color: #ffffff; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; margin-right: 15px;'>Get Started</a>
-                                <a href='https://kalpshreeinvest.com' style='background-color: #ffffff; color: #10b981; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; border: 2px solid #10b981;'>Visit Website</a>
+                                <a href='mailto:info@kalpshreeinvest.com' style='background-color: #10b981; color: #ffffff; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; margin: 0 10px 10px 0;'>Get Started</a>
+                                <a href='https://kalpshreeinvest.com' style='background-color: #ffffff; color: #10b981; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; border: 2px solid #10b981; margin: 0 0 10px 0;'>Visit Website</a>
                             </div>
                         </div>
                         
@@ -236,7 +248,7 @@ namespace CRM.Services
 
         public async Task SendFollowUpReminderAsync(string toEmail, string clientName, string lastMeetingTitle)
         {
-            var subject = "Follow-up: Your Investment Journey with KalpShree";
+            var subject = "💬 Follow-up: Your Investment Journey with KalpShree";
             var body = $@"
                 <html>
                 <head>
@@ -250,43 +262,45 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;'>Follow-up Reminder</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>💬 Follow-up Reminder</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{clientName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>👥💼📞</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Hello, <span style='color: #a855f7;'>{clientName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                We hope this message finds you well. This is a follow-up regarding our recent discussion.
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                We hope this message finds you well. This is a follow-up regarding our recent discussion:
-                            </p>
-                            
-                            <div style='background-color: #faf5ff; border-left: 4px solid #a855f7; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
-                                <div style='margin-bottom: 10px;'>
-                                    <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>Previous Meeting:</span>
-                                    <span style='color: #374151;'>{lastMeetingTitle}</span>
-                                </div>
+                            <div style='background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #6b21a8; margin: 0 0 15px 0; font-size: 20px; font-weight: 600;'>Previous Meeting</h3>
+                                <p style='color: #374151; margin: 0; font-size: 16px;'>{lastMeetingTitle}</p>
                             </div>
                             
-                            <div style='background-color: #f8fafc; padding: 25px; border-radius: 12px; margin: 25px 0;'>
-                                <h3 style='color: #7c3aed; margin: 0 0 15px 0; font-size: 18px;'>How Can We Help You Further?</h3>
-                                <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 1.8;'>
-                                    <li>Do you have any questions about the investment options we discussed?</li>
+                            <div style='background-color: #faf5ff; padding: 25px; border-radius: 12px; margin: 30px 0; text-align: left; max-width: 450px; margin-left: auto; margin-right: auto;'>
+                                <h3 style='color: #7c3aed; margin: 0 0 15px 0; font-size: 18px; text-align: center;'>How Can We Help You Further?</h3>
+                                <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 2;'>
+                                    <li>Do you have questions about the investment options we discussed?</li>
                                     <li>Would you like to schedule another consultation?</li>
                                     <li>Need additional information or documentation?</li>
                                     <li>Ready to move forward with your investment plan?</li>
                                 </ul>
                             </div>
                             
+                            <div style='font-size: 36px; margin: 30px 0;'>💡✨🎯✨💡</div>
+                            
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                Our team is committed to providing you with the best investment guidance. Please feel free to reach out with any questions or concerns.
+                                Our team is committed to providing you with the best investment guidance!
                             </p>
                             
                             <div style='text-align: center; margin: 30px 0;'>
-                                <a href='mailto:info@kalpshreeinvest.com' style='background-color: #a855f7; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block; margin-right: 15px;'>Reply to Us</a>
-                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #ffffff; color: #a855f7; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block; border: 2px solid #a855f7;'>Call Us</a>
+                                <a href='mailto:info@kalpshreeinvest.com' style='background-color: #a855f7; color: #ffffff; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; margin: 0 10px 10px 0;'>Reply to Us</a>
+                                <a href='tel:+91-XXXXXXXXXX' style='background-color: #ffffff; color: #a855f7; padding: 15px 35px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block; border: 2px solid #a855f7; margin: 0 0 10px 0;'>Call Us</a>
                             </div>
                         </div>
                         
@@ -382,7 +396,7 @@ namespace CRM.Services
 
         public async Task SendEmployeeWelcomeEmailAsync(string toEmail, string employeeName, string department, string position, string temporaryPassword)
         {
-            var subject = "Welcome to KalpShree Investments Team - Your Account Details";
+            var subject = "🎉 Welcome to KalpShree Investments Team - Your Account Details";
             var body = $@"
                 <html>
                 <head>
@@ -396,36 +410,38 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 600;'>Welcome to Our Team!</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>🎉 Welcome to Our Team!</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{employeeName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>👋💼🎯</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Welcome, <span style='color: #3b82f6;'>{employeeName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                We're excited to have you join the <strong>KalpShree Investments</strong> family!
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                Welcome to the <strong>KalpShree Investments</strong> family! We're excited to have you join our team and contribute to our mission of helping clients achieve their financial goals.
-                            </p>
-                            
-                            <div style='background-color: #f8fafc; border: 2px solid #3b82f6; padding: 25px; margin: 25px 0; border-radius: 12px;'>
-                                <h3 style='color: #1e40af; margin: 0 0 20px 0; font-size: 18px; text-align: center;'>🔐 Your CRM Account Details</h3>
-                                <div style='background-color: #ffffff; padding: 20px; border-radius: 8px;'>
-                                    <div style='margin-bottom: 15px;'>
-                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>Email:</span>
+                            <div style='background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #1e40af; margin: 0 0 20px 0; font-size: 20px; font-weight: 600;'>🔐 Your CRM Account Details</h3>
+                                <div style='background-color: #ffffff; padding: 20px; border-radius: 8px; text-align: left; max-width: 400px; margin: 0 auto;'>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>📧 Email:</span>
                                         <span style='color: #374151;'>{toEmail}</span>
                                     </div>
-                                    <div style='margin-bottom: 15px;'>
-                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>Department:</span>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>🏢 Department:</span>
                                         <span style='color: #374151;'>{department}</span>
                                     </div>
-                                    <div style='margin-bottom: 15px;'>
-                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>Position:</span>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>💼 Position:</span>
                                         <span style='color: #374151;'>{position}</span>
                                     </div>
-                                    <div>
-                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>Temp Password:</span>
+                                    <div style='margin: 12px 0;'>
+                                        <span style='color: #1f2937; font-weight: 600; display: inline-block; width: 140px;'>🔑 Temp Password:</span>
                                         <code style='background: #e5e7eb; color: #1f2937; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-weight: 600;'>{temporaryPassword}</code>
                                     </div>
                                 </div>
@@ -433,13 +449,13 @@ namespace CRM.Services
                             
                             <div style='background-color: #fef3c7; border: 2px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 25px 0;'>
                                 <p style='color: #92400e; margin: 0; font-weight: 600; text-align: center;'>
-                                    🔒 <strong>Security Notice:</strong> Please change your password immediately after your first login for security purposes.
+                                    🔒 <strong>Security Notice:</strong> Please change your password immediately after your first login!
                                 </p>
                             </div>
                             
-                            <div style='background-color: #f0fdf4; padding: 25px; border-radius: 12px; margin: 25px 0;'>
-                                <h3 style='color: #059669; margin: 0 0 15px 0; font-size: 18px;'>Getting Started:</h3>
-                                <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 1.8;'>
+                            <div style='background-color: #f0fdf4; padding: 25px; border-radius: 12px; margin: 25px 0; text-align: left; max-width: 450px; margin-left: auto; margin-right: auto;'>
+                                <h3 style='color: #059669; margin: 0 0 15px 0; font-size: 18px; text-align: center;'>Getting Started:</h3>
+                                <ul style='color: #374151; margin: 0; padding-left: 20px; line-height: 2;'>
                                     <li>Access the CRM system at: <a href='http://localhost:3000' style='color: #3b82f6; font-weight: 600;'>http://localhost:3000</a></li>
                                     <li>Complete your profile setup</li>
                                     <li>Attend the orientation session scheduled for you</li>
@@ -447,8 +463,10 @@ namespace CRM.Services
                                 </ul>
                             </div>
                             
+                            <div style='font-size: 36px; margin: 30px 0;'>🚀✨💪✨🚀</div>
+                            
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                If you have any questions or need assistance, please don't hesitate to contact your manager or our IT support team.
+                                If you need assistance, please contact your manager or our IT support team!
                             </p>
                             
                             <div style='text-align: center; margin: 30px 0;'>
@@ -476,7 +494,7 @@ namespace CRM.Services
 
         public async Task SendWeeklyScheduleEmailAsync(string toEmail, string employeeName, List<string> weeklyMeetings)
         {
-            var subject = "Weekly Schedule - KalpShree Investments";
+            var subject = "📅 Weekly Schedule - KalpShree Investments";
             var meetingsHtml = string.Join("", weeklyMeetings.Select(meeting => 
                 $"<li style='margin-bottom: 8px; color: #374151;'>{meeting}</li>"));
             
@@ -493,25 +511,29 @@ namespace CRM.Services
                             <div style='background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 45px; border-radius: 15px; display: inline-block; font-size: 40px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px;'>
                                 KalpShree Investments
                             </div>
-                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>Weekly Schedule</h1>
+                            <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;'>📅 Weekly Schedule</h1>
                         </div>
                         
                         <!-- Content -->
-                        <div style='padding: 40px 30px;'>
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 25px;'>
-                                Dear <strong>{employeeName}</strong>,
+                        <div style='padding: 40px 30px; text-align: center;'>
+                            <div style='font-size: 48px; margin-bottom: 20px;'>📆📋✅</div>
+                            
+                            <h2 style='color: #1f2937; font-size: 24px; margin-bottom: 25px;'>
+                                Hello, <span style='color: #10b981;'>{employeeName}</span>!
+                            </h2>
+                            
+                            <p style='color: #374151; font-size: 18px; line-height: 1.6; margin-bottom: 30px;'>
+                                Here's your schedule for this week. Please review your upcoming meetings!
                             </p>
                             
-                            <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                                Here's your schedule for this week. Please review your upcoming meetings and prepare accordingly.
-                            </p>
-                            
-                            <div style='background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 25px; margin: 25px 0; border-radius: 0 8px 8px 0;'>
-                                <h3 style='color: #059669; margin: 0 0 20px 0; font-size: 18px;'>📅 This Week's Meetings:</h3>
-                                <ul style='margin: 0; padding-left: 20px; line-height: 1.8;'>
+                            <div style='background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 30px; border-radius: 15px; margin: 30px 0;'>
+                                <h3 style='color: #065f46; margin: 0 0 20px 0; font-size: 20px; font-weight: 600;'>📅 This Week's Meetings:</h3>
+                                <ul style='margin: 0; padding-left: 20px; line-height: 2; text-align: left; max-width: 450px; margin-left: auto; margin-right: auto;'>
                                     {meetingsHtml}
                                 </ul>
                             </div>
+                            
+                            <div style='font-size: 36px; margin: 30px 0;'>⭐✨📊✨⭐</div>
                             
                             <p style='color: #374151; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
                                 Have a productive week ahead!
